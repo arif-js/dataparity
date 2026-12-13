@@ -6,15 +6,19 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node: [22.16, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -23,13 +27,29 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Validate server.json & package metadata
+        if: matrix.node == 24
+        run: |
+          node -e "
+            const pkg = require('./package.json');
+            const srv = require('./server.json');
+            if (pkg.version !== srv.version || pkg.version !== srv.packages[0].version) {
+              throw new Error('Version mismatch between package.json and server.json');
+            }
+            if (pkg.mcpName !== srv.name) {
+              throw new Error('package.json mcpName must match server.json name');
+            }
+            if (pkg.name !== srv.packages[0].identifier) {
+              throw new Error('package.json name must match server.json packages[0].identifier');
+            }
+          "
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher validate
 
   audit:
     runs-on: ubuntu-latest
     # The feature audit exercises every engine, every option and every error
-    # path. It is not skipped when a database is missing — it fails. The unit
-    # and integration suite passed at 35 tests while eight real bugs were live;
-    # the audit found all of them.
+    # path. It is not skipped when a database is missing — it fails.
     services:
       postgres:
         image: postgres:16-alpine
@@ -56,13 +76,12 @@ jobs:
           --health-timeout 5s
           --health-retries 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-      # The audit imports the built output, and `npm run test:audit` builds it.
       - run: npm run test:audit
         env:
           DATAPARITY_TEST_PG: postgres://postgres:test@localhost:55432/difftest
@@ -74,10 +93,6 @@ jobs:
 
   integration:
     runs-on: ubuntu-latest
-    # The integration suite needs live Postgres and MySQL. The tests skip
-    # themselves when the databases are unreachable, so a green run here must
-    # not mean "nothing was tested" — the step below fails the job if any test
-    # was skipped.
     services:
       postgres:
         image: postgres:16-alpine
@@ -104,16 +119,12 @@ jobs:
           --health-timeout 5s
           --health-retries 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-      # A skipped test is a test that did not run. The suite skips itself when
-      # a database is unreachable, so a green integration job that skipped
-      # everything would be a lie. Fail the job instead of reporting a pass.
-      # (`npm run test:integration` builds first, which the MCP test needs.)
       - name: Run the integration suite
         run: |
           output=$(npm run test:integration 2>&1) || { echo "$output"; exit 1; }

@@ -1,9 +1,8 @@
 name: MCP Registry
 
 # Publishes server.json to the MCP Registry (registry.modelcontextprotocol.io) as
-# io.github.arif-js/dataparity. The Release workflow calls this after publishing to npm;
-# it can also be run by hand to retry. The registry authenticates the workflow through
-# GitHub OIDC, so no token is stored.
+# io.github.arif-js/dataparity. Called by release.yml after npm publish, or run manually
+# via workflow_dispatch to retry. Uses GitHub OIDC (no stored token).
 on:
   workflow_call:
   workflow_dispatch:
@@ -16,7 +15,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Wait for the version to appear on npm
         run: |
           version="$(node -p "require('./server.json').version")"
@@ -32,7 +31,6 @@ jobs:
           exit 1
       - name: Publish to the MCP Registry
         run: |
-          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish
-
