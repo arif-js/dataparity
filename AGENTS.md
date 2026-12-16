@@ -63,7 +63,7 @@ npm run bench
 ## 7. Release, deploy and store sync
 
 - Ask Arif before bumping the version or publishing.
-- Keep the version equal in `package.json`, `server.json`, and the version constants in `src/index.ts` and the MCP server.
+- Keep the version equal in `package.json` and `server.json`. The CLI and MCP server read it from `package.json` through `src/version.ts`, so never type a version into the code.
 - Releases run from GitHub Actions on a `v*` tag (`.github/workflows/release.yml`, `mcp-registry.yml`). Do not push tags unless Arif asks.
 - After a release, update the `dataparity` row in `Web & Others/STATUS.md`.
 

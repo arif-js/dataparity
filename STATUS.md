@@ -2,7 +2,7 @@
 
 > Working state for agents. Read at the start of every session, update before you finish (session protocol: `../../../../AGENTS.md`). Lifecycle and deployment facts (track, live URL, host, published version) live in `../../../STATUS.md`, row **dataparity**. Durable rules live in `AGENTS.md`.
 
-_Last updated: 2026-12-13 by Claude (Cowork)_
+_Last updated: 2026-12-16 by Claude (Claude Duet)_
 
 ## Snapshot
 
@@ -34,6 +34,12 @@ _Last updated: 2026-12-13 by Claude (Cowork)_
 - None recorded.
 
 ## Session log
+
+### 2026-12-16 · Claude (Claude Duet) · Version read from package.json
+- Changed: new `src/version.ts` reads the version from `package.json`; the MCP `serverInfo.version` and `dataparity --version` use it instead of a hand typed `0.3.0`. Added `test/unit/version.test.ts`.
+- Why: Glama lists release 0.3.1 while npm and this repo are 0.3.0, and the typed in version could drift from `package.json` (as happened in agentsensor).
+- Verified: `npm run lint`, `npm run typecheck`, `npm test` (31/31), `npm run build`; built CLI prints 0.3.0 and the MCP server reports 0.3.0. Integration tests not run (no live databases).
+- Follow ups: no version bump or release (Arif to decide); the next release (e.g. 0.3.1) now needs only `package.json`, `package-lock.json` and `server.json` bumped.
 
 ### 2026-12-13 · Claude (Cowork) · Agent setup
 - Changed: created this `STATUS.md` from git history and `Web & Others/STATUS.md`; other agent files touched: CLAUDE.md, GEMINI.md.

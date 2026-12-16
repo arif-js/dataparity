@@ -14,6 +14,7 @@ import { openSource } from '../../core/sources.js';
 import type { Source } from '../../engines/source.js';
 import { quoteQualified, SourceError } from '../../engines/source.js';
 import { HistoryStore } from '../../history/store.js';
+import { VERSION } from '../../version.js';
 import { formatReport } from '../format.js';
 
 /**
@@ -276,7 +277,7 @@ async function withSource<T>(sourceName: string, fn: (source: Source) => Promise
 /** Starts the MCP server on stdio. */
 export async function startMcpServer(): Promise<void> {
   const server = new Server(
-    { name: 'dataparity', version: '0.3.0' },
+    { name: 'dataparity', version: VERSION },
     { capabilities: { tools: {}, resources: {} } },
   );
 
