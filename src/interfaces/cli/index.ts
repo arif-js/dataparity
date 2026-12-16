@@ -5,6 +5,7 @@ import { type DiffOptions, diffTables } from '../../core/diff.js';
 import { openNamedSource, openSource } from '../../core/sources.js';
 import type { Source } from '../../engines/source.js';
 import { SourceError } from '../../engines/source.js';
+import { VERSION } from '../../version.js';
 import { formatJson, formatReport } from '../format.js';
 
 /** Exit codes, following the GNU diff convention where it makes sense. */
@@ -112,7 +113,7 @@ export async function run(argv: string[]): Promise<number> {
   const args = parseArgs(argv);
 
   if (args.flags.has('version') || args.command === 'version') {
-    process.stdout.write('0.3.0\n');
+    process.stdout.write(`${VERSION}\n`);
     return EXIT_OK;
   }
 
