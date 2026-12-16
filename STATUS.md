@@ -9,7 +9,7 @@ _Last updated: 2026-12-16 by Claude (Claude Duet)_
 | Field | Value |
 | :--- | :--- |
 | Stage | Live |
-| Version | 0.3.0 (source: `package.json`) |
+| Version | 0.3.1 (source: `package.json`) |
 | Branch | main |
 | Lifecycle row | `../../../STATUS.md` → dataparity |
 
@@ -35,11 +35,17 @@ _Last updated: 2026-12-16 by Claude (Claude Duet)_
 
 ## Session log
 
+### 2026-12-16 · Claude (Claude Duet) · Release 0.3.1
+- Changed: bumped `package.json`, `package-lock.json` and `server.json` (both fields) to 0.3.1, with Arif's approval, so the version fix reaches users and npm matches Glama's 0.3.1 label.
+- Verified: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`; built CLI prints 0.3.1. Integration tests not run (no live databases); CI runs them.
+- Release: run from `release.yml` by workflow_dispatch on main (a tag push from this environment is refused), which also creates the v0.3.1 tag and GitHub Release.
+- Follow ups: update the `dataparity` row in `Web & Others/STATUS.md` to 0.3.1 (not reachable from this session).
+
 ### 2026-12-16 · Claude (Claude Duet) · Version read from package.json
 - Changed: new `src/version.ts` reads the version from `package.json`; the MCP `serverInfo.version` and `dataparity --version` use it instead of a hand typed `0.3.0`. Added `test/unit/version.test.ts`.
 - Why: Glama lists release 0.3.1 while npm and this repo are 0.3.0, and the typed in version could drift from `package.json` (as happened in agentsensor).
 - Verified: `npm run lint`, `npm run typecheck`, `npm test` (31/31), `npm run build`; built CLI prints 0.3.0 and the MCP server reports 0.3.0. Integration tests not run (no live databases).
-- Follow ups: no version bump or release (Arif to decide); the next release (e.g. 0.3.1) now needs only `package.json`, `package-lock.json` and `server.json` bumped.
+- Follow ups: released as 0.3.1 (see entry above).
 
 ### 2026-12-13 · Claude (Cowork) · Agent setup
 - Changed: created this `STATUS.md` from git history and `Web & Others/STATUS.md`; other agent files touched: CLAUDE.md, GEMINI.md.
