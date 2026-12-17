@@ -2,14 +2,14 @@
 
 > Working state for agents. Read at the start of every session, update before you finish (session protocol: `../../../../AGENTS.md`). Lifecycle and deployment facts (track, live URL, host, published version) live in `../../../STATUS.md`, row **dataparity**. Durable rules live in `AGENTS.md`.
 
-_Last updated: 2026-12-16 by Claude (Claude Duet)_
+_Last updated: 2026-12-17 by Claude (Claude Duet)_
 
 ## Snapshot
 
 | Field | Value |
 | :--- | :--- |
 | Stage | Live |
-| Version | 0.3.2 (source: `package.json`) |
+| Version | 0.3.4 (source: `package.json`) |
 | Branch | main |
 | Lifecycle row | `../../../STATUS.md` → dataparity |
 
@@ -34,6 +34,12 @@ _Last updated: 2026-12-16 by Claude (Claude Duet)_
 - None recorded.
 
 ## Session log
+
+### 2026-12-17 · Claude (Claude Duet) · Release 0.3.4
+- Changed: bumped `package.json`, `package-lock.json` and `server.json` (both fields) to 0.3.4, with Arif's approval. No code changes since 0.3.2.
+- Why: Glama made a 0.3.3 release on Dec 16 from the 0.3.2 code, and Glama can't reuse that name. Arif wants one version everywhere, so 0.3.4 goes to npm, the MCP Registry, GitHub and Glama. 0.3.3 exists only on Glama.
+- Verified: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`; built CLI prints 0.3.4.
+- Release: `release.yml` by workflow_dispatch on main, then a manual Glama release (Auto-Release stays off).
 
 ### 2026-12-16 · Claude (Claude Duet) · Release 0.3.2
 - Changed: bumped `package.json`, `package-lock.json` and `server.json` (both fields) to 0.3.2, with Arif's approval. No code changes since 0.3.1.
