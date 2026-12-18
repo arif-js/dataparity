@@ -11,7 +11,7 @@ description: >-
 # Release & Pipeline Runbook (`LIVE/mcp-cli/`)
 
 All 5 packages in `LIVE/mcp-cli/` share one standardized, zero-secret GitHub Actions pipeline:
-**Git tag `vX.Y.Z`** → **Verify & build** → **npm OIDC Trusted Publish (`--provenance`)** → **GitHub Release** → **Official MCP Registry (`github-oidc`)** *(for the 4 MCP repos)* → **Glama auto-sync**.
+**Git tag `vX.Y.Z`** → **Verify & build** → **npm OIDC Trusted Publish (`--provenance`)** → **GitHub Release** → **Official MCP Registry (`github-oidc`)** *(for the 4 MCP repos)* → **Glama manual release** *(Auto-Release is off)*.
 
 ## Non-Negotiable Rules
 
@@ -83,7 +83,19 @@ Watch the GitHub Actions run triggered by `vX.Y.Z` (`gh run list --limit 3`):
 6. Confirm live:
    - `npm view <pkg> version` returns `X.Y.Z`
    - For MCP repos: `curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=arif-js"` includes the server
-   - **Glama** syncs automatically from GitHub + `glama.json` (no GitHub Action needed).
+   - **Glama** does not sync on its own anymore. Do step 4b.
+
+### 4b. Release on Glama (manual, only after npm)
+Auto-Release is turned **off** on every Glama server (AgentSensor, OpenSDR, dataparity, Citepath) since Dec 16, 2026. With it on, Glama made its own `0.1.4` of agentsensor from old code that npm never had. Glama version numbers can't be deleted or reused.
+1. Only start when `npm view <pkg> version` already shows `X.Y.Z` and the GitHub Release `vX.Y.Z` exists.
+2. Open `https://glama.ai/mcp/servers/arif-js/<server>/admin/dockerfile`.
+3. Set **Pinned commit SHA** to the full commit of tag `vX.Y.Z` (`git rev-parse vX.Y.Z^{commit}`).
+4. Press **Build** once. Do not press it again while a build is running.
+5. When the test shows Success, open it and check the log shows `serverInfo` version `X.Y.Z`.
+6. Press **Make Release**, set Version to `X.Y.Z`, and publish. If Glama says the image is not in the registry yet, wait a few minutes and try again.
+7. Check `/admin/releases` shows `X.Y.Z` as Latest.
+
+Never turn Auto-Release back on, never use Build & Release without a matching npm version, and never make a Glama release with a version npm doesn't have.
 
 ### 5. Post-Release Docs Sync
 - Update the package's version row in `Web & Others/STATUS.md` and `Web & Others/AGENTS.md`.
