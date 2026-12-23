@@ -35,6 +35,10 @@ _Last updated: 2026-12-23 by Claude (Claude Code)_
 
 ## Session log
 
+### 2026-12-23 · Claude (Claude Code) · Release skill sync
+- Changed: synced the `release-mcp-package` skill from the workspace master. The Glama step now says to check the build steps for a fixed npm version. Updated the GitHub description and topics.
+- Verified: `sync_kits.sh --check` is clean. Docs only, no code change.
+
 ### 2026-12-23 · Claude (Claude Code) · Dependabot config
 - Changed: added `.github/dependabot.yml` (weekly npm, monthly GitHub Actions, minor and patch updates grouped).
 - Verified: YAML parses; no code changed. Dependabot starts once this is on the default branch.

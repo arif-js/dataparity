@@ -86,10 +86,11 @@ Watch the GitHub Actions run triggered by `vX.Y.Z` (`gh run list --limit 3`):
    - **Glama** does not sync on its own anymore. Do step 4b.
 
 ### 4b. Release on Glama (manual, only after npm)
-Auto-Release is turned **off** on every Glama server (AgentSensor, OpenSDR, dataparity, Citepath) since Dec 16, 2026. With it on, Glama made its own `0.1.4` of agentsensor from old code that npm never had. Glama version numbers can't be deleted or reused.
+Auto-Release is turned **off** on every Glama server (AgentSensor, OpenSDR, dataparity, Citepath) since Dec 16, 2026. Seekpack was submitted on Dec 23, 2026 and needs Glama's approval before its first release; keep Auto-Release off there too. With it on, Glama made its own `0.1.4` of agentsensor from old code that npm never had. Glama version numbers can't be deleted or reused.
 1. Only start when `npm view <pkg> version` already shows `X.Y.Z` and the GitHub Release `vX.Y.Z` exists.
 2. Open `https://glama.ai/mcp/servers/arif-js/<server>/admin/dockerfile`.
 3. Set **Pinned commit SHA** to the full commit of tag `vX.Y.Z` (`git rev-parse vX.Y.Z^{commit}`).
+   Also read **Build steps**. If a step installs a fixed npm version (Citepath uses `npm install -g citepath@X.Y.Z`), change it to the new version, or Glama ships the old code under the new number.
 4. Press **Build** once. Do not press it again while a build is running.
 5. When the test shows Success, open it and check the log shows `serverInfo` version `X.Y.Z`.
 6. Press **Make Release**, set Version to `X.Y.Z`, and publish. If Glama says the image is not in the registry yet, wait a few minutes and try again.
