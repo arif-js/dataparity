@@ -2,7 +2,7 @@
 
 > Working state for agents. Read at the start of every session, update before you finish (session protocol: `../../../../AGENTS.md`). Lifecycle and deployment facts (track, live URL, host, published version) live in `../../../STATUS.md`, row **dataparity**. Durable rules live in `AGENTS.md`.
 
-_Last updated: 2026-12-17 by Claude (Claude Duet)_
+_Last updated: 2026-12-23 by Claude (Claude Code)_
 
 ## Snapshot
 
@@ -34,6 +34,11 @@ _Last updated: 2026-12-17 by Claude (Claude Duet)_
 - None recorded.
 
 ## Session log
+
+### 2026-12-23 · Claude (Claude Code) · Dependabot config
+- Changed: added `.github/dependabot.yml` (weekly npm, monthly GitHub Actions, minor and patch updates grouped).
+- Verified: YAML parses; no code changed. Dependabot starts once this is on the default branch.
+- Follow ups: none.
 
 ### 2026-12-17 · Claude (Claude Duet) · Release 0.3.4
 - Changed: bumped `package.json`, `package-lock.json` and `server.json` (both fields) to 0.3.4, with Arif's approval. No code changes since 0.3.2.
