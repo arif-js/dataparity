@@ -9,6 +9,13 @@
   },
   "websiteUrl": "https://github.com/arif-js/dataparity#readme",
   "version": "0.3.4",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/arif-js/dataparity/main/assets/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",
