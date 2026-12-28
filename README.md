@@ -16,6 +16,7 @@ Runs as a CLI, an MCP server, and a library. MIT licensed.
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)](https://modelcontextprotocol.io)
 [![Glama](https://glama.ai/mcp/servers/arif-js/dataparity/badges/score.svg)](https://glama.ai/mcp/servers/arif-js/dataparity)
 [![Node](https://img.shields.io/badge/node-%3E%3D22.16.0-brightgreen)](https://nodejs.org)
+[![GitHub stars](https://img.shields.io/github/stars/arif-js/dataparity?style=social)](https://github.com/arif-js/dataparity)
 
 [What it does](#what-it-does) · [Why the hash is portable](#why-the-hash-is-portable) · [Install](#install) · [CLI](#cli) · [MCP](#mcp) · [Library](#library) · [How it works](#how-it-works) · [Status](#status)
 
@@ -325,6 +326,12 @@ The integration suite needs Postgres 16 on `:55432` and MySQL 8 on `:53306`:
 docker run -d --name pgdiff -e POSTGRES_PASSWORD=test -e POSTGRES_DB=difftest -p 55432:5432 postgres:16-alpine
 docker run -d --name mydiff -e MYSQL_ROOT_PASSWORD=test -e MYSQL_DATABASE=difftest -p 53306:3306 mysql:8
 ```
+
+## Support
+
+If Dataparity helped you, please consider giving it a star on GitHub.
+
+Found a bug or have a suggestion? Open an [issue](https://github.com/arif-js/dataparity/issues).
 
 ## License
 
